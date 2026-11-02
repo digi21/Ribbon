@@ -7,8 +7,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-The next release is **2.0.0**: the one entry below is a breaking change, and the repository builds as
-`2.0.0-dev.N` until the tag that says so.
+Nothing yet. The repository builds as `2.0.1-dev.N`, where `N` is the number of commits since the
+last tag.
+
+## [2.0.0] - 2026-11-02
+
+A major version for one reason: `RibbonStrings` is gone, and the sentences it held are resource keys.
+An application that never translated the ribbon builds against 2.0.0 unchanged. One that did moves its
+eight assignments to the keys, through the loop under `Ribbon.TextResourceKeys`.
 
 ### Changed
 
