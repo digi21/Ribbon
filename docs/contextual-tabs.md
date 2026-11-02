@@ -213,6 +213,26 @@ leave out exactly the half the band adds, and the band itself is out of the auto
 saying it twice is worse than saying it once for somebody who cannot see that the two are the same
 thing.
 
+### Without the band
+
+The row the band is held in is room the tab names do not sit in. A window that extends its content
+into the title bar and puts the tabs up there, beside commands and caption buttons of its own, wants
+the names on the same line as those — not under an empty row that is only ever used while a
+contextual tab is on. `Ribbon.ContextualHeadingVisibility` puts the bands away:
+
+```xml
+<ribbon:Ribbon ContextualHeadingVisibility="Collapsed">
+```
+
+Then no band is drawn and no row is held for one: the strip is as tall as a ribbon with no contextual
+group at all, and it stays that tall as contextual tabs come and go, so nothing moves either way.
+`TabStripBounds` reports the shorter strip. What still tells a contextual tab apart is its tint and the
+accent line above its name, both in its group's colour; the group's name becomes the tab's tooltip,
+and a screen reader is told exactly what it was told before. The tabs of a group are no longer widened
+to fit a name that is no longer drawn over them.
+
+`Visible`, the default, is everything above, unchanged.
+
 ## What this version does not do
 
 Office offers a fixed palette of heading colours and an application picks one. Here the application

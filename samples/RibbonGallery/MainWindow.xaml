@@ -379,6 +379,21 @@
                     <TextBlock x:Name="ContextualResult" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
 
+                <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                    The ribbon is that tall because it holds a row for the Picture Tools heading even
+                    while nothing is drawn in it. A window that puts its tabs in its title bar may
+                    rather have the names at the very top: put the headings away and the row goes
+                    with them. Picture still wears its colour, and hovering it gives the group's name.
+                    Switch the tab on and off again - with or without headings, nothing moves.
+                </TextBlock>
+
+                <ToggleSwitch
+                    x:Name="HeadingsAway"
+                    Header=""
+                    OffContent="Contextual headings drawn, and their row held"
+                    OnContent="Contextual headings put away, and their row with them"
+                    Toggled="OnHeadingsAway" />
+
                 <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Two halves" />
 
                 <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}">

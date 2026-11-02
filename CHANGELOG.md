@@ -46,6 +46,12 @@ The next release is **2.0.0**: the one entry below is a breaking change, and the
 
 ### Added
 
+- `Ribbon.ContextualHeadingVisibility`, `Visible` by default. `Collapsed` draws no coloured heading over
+  a set of contextual tabs and holds no row for one, so the tab names sit at the top of the strip - on
+  the same line as whatever a window puts beside them in its title bar - with a contextual tab on or
+  off. The tint and the accent line still mark a contextual tab in its group's colour, the group's
+  name becomes the tab's tooltip, and what a screen reader is told does not change. `TabStripBounds`
+  and its event follow the strip's new height.
 - `Ribbon.TextResourceKeys`, the eight keys in the order the guide lists them. This is the answer to
   the one respect in which a key is worse than a property: a mistyped property does not compile,
   while a mistyped key is an entry nobody reads and a sentence that quietly goes on being said in

@@ -20,6 +20,11 @@ namespace Digi21.WinUI.Ribbon.Primitives;
 /// with no contextual group at all holds nothing and is exactly as tall as it was before there were
 /// bands to draw.
 /// </para>
+/// <para>
+/// Nor does one whose bands have been collapsed, through
+/// <see cref="Ribbon.ContextualHeadingVisibility"/>: a collapsed band is not counted at all - not for
+/// the room above the tabs, and not for the width its name would have asked of them.
+/// </para>
 /// </remarks>
 public sealed partial class RibbonTabStripPanel : Panel
 {
@@ -91,7 +96,7 @@ public sealed partial class RibbonTabStripPanel : Panel
         {
             switch (child)
             {
-                case RibbonContextualHeading heading:
+                case RibbonContextualHeading { Visibility: Visibility.Visible } heading:
                     headings.Add(heading);
                     break;
 

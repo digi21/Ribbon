@@ -144,6 +144,11 @@ public sealed partial class MainWindow : Window
         PictureFormat.IsActive = PictureSelected.IsOn;
     }
 
+    private void OnHeadingsAway(object sender, RoutedEventArgs arguments)
+    {
+        Ribbon.ContextualHeadingVisibility = HeadingsAway.IsOn ? Visibility.Collapsed : Visibility.Visible;
+    }
+
     private void OnRename(object sender, RoutedEventArgs arguments)
     {
         renames++;

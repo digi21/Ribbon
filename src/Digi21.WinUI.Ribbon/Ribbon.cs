@@ -96,6 +96,14 @@ public partial class Ribbon : Control
             typeof(Ribbon),
             new PropertyMetadata(RibbonTabTransition.Slide));
 
+    /// <summary>Identifies the <see cref="ContextualHeadingVisibility"/> dependency property.</summary>
+    public static readonly DependencyProperty ContextualHeadingVisibilityProperty =
+        DependencyProperty.Register(
+            nameof(ContextualHeadingVisibility),
+            typeof(Visibility),
+            typeof(Ribbon),
+            new PropertyMetadata(Visibility.Visible, OnContextualHeadingVisibilityChanged));
+
     private const string TabStripPart = "PART_TabStrip";
     private const string BodyPart = "PART_Body";
     private const string StripPart = "PART_Strip";
@@ -340,6 +348,30 @@ public partial class Ribbon : Control
     {
         get => (RibbonTabTransition)GetValue(TabTransitionProperty);
         set => SetValue(TabTransitionProperty, value);
+    }
+
+    /// <summary>Gets or sets whether the coloured headings over sets of contextual tabs are drawn. Drawn, out of the box.</summary>
+    /// <remarks>
+    /// <para>
+    /// A ribbon with a <see cref="RibbonContextualGroup"/> holds a row above its tab names for the
+    /// headings, whether or not one is being drawn, so that a contextual tab arriving does not push
+    /// the window down. That row is room the tab names do not sit in, and a window that puts its
+    /// tabs in its title bar, beside commands of its own, wants them on the same line as those
+    /// commands rather than below an empty row.
+    /// </para>
+    /// <para>
+    /// <see cref="Visibility.Collapsed"/> draws no heading and holds no row for one: the strip is as
+    /// tall as a ribbon with no contextual group at all, with a contextual tab on it or not, and
+    /// <see cref="TabStripBounds"/> says so. A contextual tab is still told apart from a fixed one by
+    /// its tint and the accent line above its name, in its group's colour; the group's name is the
+    /// tab's tooltip, and it is still part of what the tab announces itself as in UI Automation.
+    /// Nor are the tabs of a group widened to fit a name that is no longer drawn over them.
+    /// </para>
+    /// </remarks>
+    public Visibility ContextualHeadingVisibility
+    {
+        get => (Visibility)GetValue(ContextualHeadingVisibilityProperty);
+        set => SetValue(ContextualHeadingVisibilityProperty, value);
     }
 
     /// <summary>Gets the tab on show, or <see langword="null"/> when there is no tab to show.</summary>
@@ -653,6 +685,10 @@ public partial class Ribbon : Control
 
             heading.Label = group.Label;
 
+            // Collapsed rather than arranged as nothing, which is how a band whose tabs are all off
+            // keeps its room: a collapsed band measures as nothing, and that is the room going.
+            heading.Visibility = ContextualHeadingVisibility;
+
             if (group.Accent is { } accent)
             {
                 heading.Accent = accent;
@@ -669,6 +705,17 @@ public partial class Ribbon : Control
             // Set through the header rather than read by it, because it is two things at once: the
             // colour the tab wears, and half of what it announces itself as.
             header.Group = header.Tab is { IsContextual: true } tab ? tab.ContextualGroup : null;
+
+            // With no band drawn, the group's name has nowhere else to be seen. Only then: with the
+            // band there, a tooltip repeating the words right above the tab is noise.
+            if (ContextualHeadingVisibility == Visibility.Collapsed && header.Group is { Label.Length: > 0 } named)
+            {
+                ToolTipService.SetToolTip(header, named.Label);
+            }
+            else
+            {
+                header.ClearValue(ToolTipService.ToolTipProperty);
+            }
         }
     }
 
@@ -676,6 +723,11 @@ public partial class Ribbon : Control
     private void OnHeadingChanged(object? sender, EventArgs arguments)
     {
         SyncHeadings();
+    }
+
+    private static void OnContextualHeadingVisibilityChanged(DependencyObject ribbon, DependencyPropertyChangedEventArgs arguments)
+    {
+        ((Ribbon)ribbon).SyncHeadings();
     }
 
     private static void OnIsMinimizedChanged(DependencyObject ribbon, DependencyPropertyChangedEventArgs arguments)

@@ -25,7 +25,8 @@ public partial class Ribbon
     /// Raised after the layout pass that moved the tabs, so the rectangle a handler reads is the one
     /// on screen: when a contextual tab arrives or leaves, when a tab is renamed - a change of
     /// language renames every one of them - when the ribbon is retemplated or laid out somewhere
-    /// else, and when a contextual group's name widens the tabs under it.
+    /// else, when a contextual group's name widens the tabs under it, and when
+    /// <see cref="ContextualHeadingVisibility"/> gives the strip the row of headings or takes it away.
     /// </para>
     /// <para>
     /// Also raised when the window moves to a display of another scale, even though the rectangle,
@@ -52,7 +53,8 @@ public partial class Ribbon
     /// across the ribbon, and the room to its right is room an application can use. Only the tabs
     /// on the strip count - a contextual tab that is switched off takes nothing - and so does the
     /// coloured band over a set of contextual tabs, whose height is held whether or not a band is
-    /// drawn. When the window is too narrow for the tabs it is still as wide as they need, which is
+    /// drawn - unless <see cref="ContextualHeadingVisibility"/> has put the bands away, and then
+    /// there is no such height to hold. When the window is too narrow for the tabs it is still as wide as they need, which is
     /// what makes it the number to set a window's minimum width from.
     /// </para>
     /// <para>
