@@ -123,7 +123,10 @@
 
     <Style TargetType="local:RibbonTab">
         <Setter Property="IsTabStop" Value="False" />
-        <Setter Property="HorizontalAlignment" Value="Left" />
+
+        <!-- The tab fills the ribbon body width so RibbonGroupsPanel can place end-aligned groups after
+             unused horizontal space. Start-aligned groups remain arranged from the tab start. -->
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:RibbonTab">

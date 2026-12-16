@@ -158,6 +158,18 @@ Everything the ribbon promises follows from those two sentences:
   width, the freed width invites the group back, and the two take turns at the width where one
   becomes the other.
 
+## Aligning a group to the end
+
+```xml
+<ribbon:RibbonGroup Label="Show" IsAlignedToEnd="True" />
+```
+
+`IsAlignedToEnd` places the group at the end of its tab (right in left-to-right layouts), after the free
+space. Groups with `IsAlignedToEnd=false` are placed from the tab start in declaration order. Groups with
+`IsAlignedToEnd=true` are placed together at the tab end in declaration order. `IsAlignedToEnd` does not
+change the Priority-based order in which groups switch to narrower layouts. When no unused horizontal space
+remains, adjacent groups are separated by the configured group spacing.
+
 ## Measured, not assumed
 
 The layout is arithmetic over numbers the control measured. Only a live element knows how wide its

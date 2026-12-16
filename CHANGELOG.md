@@ -7,8 +7,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet. The repository builds as `2.0.1-dev.N`, where `N` is the number of commits since the
-last tag.
+The repository builds as `2.0.1-dev.N`, where `N` is the number of commits since the last tag.
+
+### Added
+
+- **`RibbonGroup.IsAlignedToEnd`.** Groups with `IsAlignedToEnd=true` are placed together at the tab end in
+  declaration order. Groups with `IsAlignedToEnd=false` are placed from the tab start in declaration order. Any
+  unused horizontal space separates the two sets of groups. See [Aligning a group to the end](docs/layout.md).
 
 ## [2.0.0] - 2026-11-02
 

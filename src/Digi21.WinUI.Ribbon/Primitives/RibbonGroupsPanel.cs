@@ -55,19 +55,31 @@ public sealed partial class RibbonGroupsPanel : Panel
             height = Math.Max(height, groups[i].DesiredSize.Height);
         }
 
+        // When at least one group has IsAlignedToEnd=true and the available width is finite, request
+        // at least the available width so the panel can position end-aligned groups after unused
+        // horizontal space.
+        if (groups.Any(group => group.IsAlignedToEnd) && !double.IsInfinity(availableSize.Width))
+        {
+            width = Math.Max(width, availableSize.Width);
+        }
+
         return new Size(width, height);
     }
 
     /// <inheritdoc/>
     protected override Size ArrangeOverride(Size finalSize)
     {
-        double x = 0;
+        List<UIElement> children = [.. Children];
 
-        foreach (UIElement child in Children)
+        double[] positions = RibbonGroupPlacement.CalculateGroupXPositions(
+            [.. children.Select(child => child.DesiredSize.Width)],
+            [.. children.Select(child => child is RibbonGroup { IsAlignedToEnd: true })],
+            finalSize.Width,
+            RibbonLayoutSolver.GroupSpacing);
+
+        for (int childIndex = 0; childIndex < children.Count; childIndex++)
         {
-            double width = child.DesiredSize.Width;
-            child.Arrange(new Rect(x, 0, width, finalSize.Height));
-            x += width + RibbonLayoutSolver.GroupSpacing;
+            children[childIndex].Arrange(new Rect(positions[childIndex], 0, children[childIndex].DesiredSize.Width, finalSize.Height));
         }
 
         return finalSize;

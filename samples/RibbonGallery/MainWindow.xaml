@@ -222,7 +222,8 @@
                     </ribbon:RibbonButton>
                 </ribbon:RibbonGroup>
 
-                <ribbon:RibbonGroup Label="Show" Priority="10">
+                <!-- Placed at the end of the tab, after the free space. -->
+                <ribbon:RibbonGroup Label="Show" Priority="10" IsAlignedToEnd="True">
                     <ribbon:RibbonGroup.IconSource>
                         <SymbolIconSource Symbol="View" />
                     </ribbon:RibbonGroup.IconSource>

@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Markup;
+using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
 
 namespace Digi21.WinUI.Ribbon;
@@ -43,6 +44,10 @@ public partial class RibbonGroup : Control
     /// <summary>Identifies the <see cref="Priority"/> dependency property.</summary>
     public static readonly DependencyProperty PriorityProperty =
         DependencyProperty.Register(nameof(Priority), typeof(int), typeof(RibbonGroup), new PropertyMetadata(0, OnLayoutChanged));
+
+    /// <summary>Identifies the <see cref="IsAlignedToEnd"/> dependency property.</summary>
+    public static readonly DependencyProperty IsAlignedToEndProperty =
+        DependencyProperty.Register(nameof(IsAlignedToEnd), typeof(bool), typeof(RibbonGroup), new PropertyMetadata(false, OnAlignmentChanged));
 
     /// <summary>Identifies the <see cref="IsCollapsed"/> dependency property. Written by the ribbon.</summary>
     public static readonly DependencyProperty IsCollapsedProperty =
@@ -138,6 +143,14 @@ public partial class RibbonGroup : Control
     {
         get => (int)GetValue(PriorityProperty);
         set => SetValue(PriorityProperty, value);
+    }
+
+    /// <summary>Gets or sets a value indicating whether the group is placed at the end of its tab. Defaults to false.</summary>
+    /// <remarks>When true, the group is placed at the end (right in left-to-right layouts) of its tab, after the free space. Groups with <c>IsAlignedToEnd=true</c> are placed together at the tab end in declaration order.</remarks>
+    public bool IsAlignedToEnd
+    {
+        get => (bool)GetValue(IsAlignedToEndProperty);
+        set => SetValue(IsAlignedToEndProperty, value);
     }
 
     /// <summary>Gets a value indicating whether the group has folded into its button.</summary>
@@ -336,6 +349,13 @@ public partial class RibbonGroup : Control
     private static void OnChromeChanged(DependencyObject group, DependencyPropertyChangedEventArgs arguments)
     {
         ((RibbonGroup)group).UpdateChrome();
+    }
+
+    // Changing IsAlignedToEnd invalidates measurement of the group and its parent element.
+    private static void OnAlignmentChanged(DependencyObject group, DependencyPropertyChangedEventArgs arguments)
+    {
+        ((RibbonGroup)group).InvalidateMeasure();
+        (VisualTreeHelper.GetParent(group) as UIElement)?.InvalidateMeasure();
     }
 
     private static void OnLayoutChanged(DependencyObject group, DependencyPropertyChangedEventArgs arguments)
